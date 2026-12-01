@@ -262,6 +262,11 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.1;t
 .ggroup{grid-column:1/-1;font:500 .82rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-top:10px}
 .ggroup::before{content:"";width:22px;height:2px;background:var(--giallo)}
 .ggroup:first-child{margin-top:0}
+.pills-sf{display:flex;flex-wrap:wrap;gap:8px}
+.badge-ord{display:inline-flex;align-items:center;font:600 .82rem/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:#7A4E00;background:#FFF3CC;border:1.5px solid #F2C14E;padding:8px 12px;border-radius:999px}
+.gcard .rip{font-size:.84rem;line-height:1.4;color:var(--muted)}
+.gcard .gpills{display:flex;flex-wrap:wrap;gap:6px}
+.gcard .ord{font:600 .7rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:#7A4E00;background:#FFF3CC;padding:5px 8px;border-radius:999px}
 .gcard .gmarca{font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .gcard .gcod{font:500 .8rem var(--f-mono);color:var(--muted)}
 .gcard .gcod b{color:var(--ink);font-weight:600}
@@ -337,6 +342,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
 <script src="catalogo/dolciaria.js"></script>
 <script src="catalogo/catering.js"></script>
 <script src="catalogo/cornetteria.js"></script>
+<script src="catalogo/sfogliami.js"></script>
 <script>
 (function(){
   var DATA = window.CATALOGO || {};
@@ -348,7 +354,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
         theme:'Tema chiaro o scuro',prev:'Pagina precedente',next:'Pagina successiva',goto:'Vai alla pagina',thumbs:'Miniature',lines:'Linee',title:'Catalogo Magrini',
         catalog:'Catalogo',intro:function(n){ return n+' referenze, con peso e pezzatura per cartone.'; },introMant:function(f,g){ return f+' formati e '+g+' gusti, con peso e disponibilità.'; },
         start:'Sfoglia il catalogo &rarr;',dep:'Scarica il dépliant',depMant:'Carta dei gusti (PDF)',
-        weight:'Peso',conf:'Confezione',pz:'Pezzatura',sg:'Senza glutine',formats:'Disponibile anche nei formati',flav:'Gusti disponibili',
+        introSfo:function(n){ return n+' croissant surgelati da infornare: special, Re Fox e classici, frutta e plant based, cereali e semi, mini croissant. In ogni scheda trovi il ripieno.'; },veg:'Vegano',ord:'Su ordinazione',weight:'Peso',conf:'Confezione',pz:'Pezzatura',sg:'Senza glutine',formats:'Disponibile anche nei formati',flav:'Gusti disponibili',
         page:function(a,b){ return 'Pagina '+a+' di '+b; },cover:'Copertina',carta:'Carta dei gusti',cartaTitle:'La carta dei gusti',
         cartaDesc:function(n){ return 'Quasi '+n+' gusti disponibili nella vaschetta Lt 6,5 decorata.'; },
         novita:'novità',vetrina:'La vetrina del mantecato',photo:'Foto',none:'Nessun prodotto trovato.',na:'Catalogo non disponibile.',
@@ -359,7 +365,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
         theme:'Light or dark theme',prev:'Previous page',next:'Next page',goto:'Go to page',thumbs:'Thumbnails',lines:'Lines',title:'Magrini catalogue',
         catalog:'Catalogue',intro:function(n){ return n+' products, with weight and case size.'; },introMant:function(f,g){ return f+' formats and '+g+' flavours, with weight and availability.'; },
         start:'Browse the catalogue &rarr;',dep:'Download the leaflet',depMant:'Flavour list (PDF)',
-        weight:'Weight',conf:'Pack',pz:'Case size',sg:'Gluten-free',formats:'Also available in',flav:'Available flavours',
+        introSfo:function(n){ return n+' frozen ready-to-bake croissants: specials, Re Fox and classics, fruit and plant based, cereals and seeds, mini croissants. Each product sheet shows the filling.'; },veg:'Vegan',ord:'Made to order',weight:'Weight',conf:'Pack',pz:'Case size',sg:'Gluten-free',formats:'Also available in',flav:'Available flavours',
         page:function(a,b){ return 'Page '+a+' of '+b; },cover:'Cover',carta:'Flavour list',cartaTitle:'Our flavours',
         cartaDesc:function(n){ return 'Almost '+n+' flavours available in the decorated 6.5 l tub.'; },
         novita:'new',vetrina:'The mantecato display',photo:'Photo',none:'No products found.',na:'Catalogue not available.',
@@ -370,7 +376,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
         theme:'Thème clair ou sombre',prev:'Page précédente',next:'Page suivante',goto:'Aller à la page',thumbs:'Miniatures',lines:'Lignes',title:'Catalogue Magrini',
         catalog:'Catalogue',intro:function(n){ return n+' références, avec poids et colisage.'; },introMant:function(f,g){ return f+' formats et '+g+' parfums, avec poids et disponibilité.'; },
         start:'Feuilleter le catalogue &rarr;',dep:'Télécharger le dépliant',depMant:'Carte des parfums (PDF)',
-        weight:'Poids',conf:'Conditionnement',pz:'Colisage',sg:'Sans gluten',formats:'Existe aussi en',flav:'Parfums disponibles',
+        introSfo:function(n){ return n+' croissants surgelés à enfourner : spéciaux, Re Fox et classiques, fruits et plant based, céréales et graines, mini croissants. Chaque fiche indique la garniture.'; },veg:'Végan',ord:'Sur commande',weight:'Poids',conf:'Conditionnement',pz:'Colisage',sg:'Sans gluten',formats:'Existe aussi en',flav:'Parfums disponibles',
         page:function(a,b){ return 'Page '+a+' sur '+b; },cover:'Couverture',carta:'Carte des parfums',cartaTitle:'La carte des parfums',
         cartaDesc:function(n){ return 'Près de '+n+' parfums disponibles en bac décoré de 6,5 l.'; },
         novita:'nouveau',vetrina:'La vitrine du mantecato',photo:'Photo',none:'Aucun produit trouvé.',na:'Catalogue indisponible.',
@@ -381,7 +387,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
         theme:'Tema claro u oscuro',prev:'Página anterior',next:'Página siguiente',goto:'Ir a la página',thumbs:'Miniaturas',lines:'Líneas',title:'Catálogo Magrini',
         catalog:'Catálogo',intro:function(n){ return n+' referencias, con peso y unidades por caja.'; },introMant:function(f,g){ return f+' formatos y '+g+' sabores, con peso y disponibilidad.'; },
         start:'Hojear el catálogo &rarr;',dep:'Descargar el folleto',depMant:'Carta de sabores (PDF)',
-        weight:'Peso',conf:'Envase',pz:'Unidades por caja',sg:'Sin gluten',formats:'Disponible también en',flav:'Sabores disponibles',
+        introSfo:function(n){ return n+' croissants congelados para hornear: especiales, Re Fox y clásicos, fruta y plant based, cereales y semillas, mini croissants. Cada ficha indica el relleno.'; },veg:'Vegano',ord:'Bajo pedido',weight:'Peso',conf:'Envase',pz:'Unidades por caja',sg:'Sin gluten',formats:'Disponible también en',flav:'Sabores disponibles',
         page:function(a,b){ return 'Página '+a+' de '+b; },cover:'Portada',carta:'Carta de sabores',cartaTitle:'La carta de sabores',
         cartaDesc:function(n){ return 'Casi '+n+' sabores disponibles en la cubeta decorada de 6,5 l.'; },
         novita:'novedad',vetrina:'La vitrina del mantecato',photo:'Foto',none:'No se han encontrado productos.',na:'Catálogo no disponible.',
@@ -395,7 +401,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
     mantecato:{en:'Our Mantecato',fr:'Notre Mantecato',es:'Nuestro Mantecato'},
     dolciaria:{en:'Confectionery Line',fr:'Ligne Confiserie',es:'Línea Confitería'},
     catering:{en:'Catering Line',fr:'Ligne Traiteur',es:'Línea Catering'},
-    cornetteria:{en:'Croissant & Pastry Line',fr:'Ligne Viennoiserie',es:'Línea Bollería'}
+    cornetteria:{en:'Croissant & Pastry Line',fr:'Ligne Viennoiserie',es:'Línea Bollería'},
+    sfogliami:{en:'Sfogliami Line',fr:'Ligne Sfogliami',es:'Línea Sfogliami'}
   };
   /* frasi che arrivano dai dati */
   var PH = {
@@ -452,7 +459,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
   function isGustiPage(i){ return hasGusti() && i === list.length + 1; }
   function prodAt(i){ return filtering() ? list[i] : (i === 0 || isGustiPage(i) ? null : list[i-1]); }
   function nFormati(L){ return L.prodotti.reduce(function(n,p){ return n + 1 + (p.formati ? p.formati.length : 0); }, 0); }
-  function introText(L){ return L.cornetteria ? t('introCor')(L.prodotti.length) : L.catering ? t('introCat')(L.prodotti.length) : L.dolciaria ? t('introDolc')(L.prodotti.length) : L.gusti ? t('introMant')(nFormati(L), L.gusti.length) : t('intro')(L.prodotti.length); }
+  function introText(L){ return L.sfogliami ? t('introSfo')(L.prodotti.length) : L.cornetteria ? t('introCor')(L.prodotti.length) : L.catering ? t('introCat')(L.prodotti.length) : L.dolciaria ? t('introDolc')(L.prodotti.length) : L.gusti ? t('introMant')(nFormati(L), L.gusti.length) : t('intro')(L.prodotti.length); }
   function gustiHtml(L){
     return '<div class="leaf left"><img src="'+esc(L.gustiFoto || L.copertina)+'" alt="'+esc(t('vetrina'))+'"></div>' +
       '<div class="leaf right gusti"><div class="runhead"><span>'+esc(lineTitle(cur))+' '+esc(L.anno)+'</span><span>'+esc(t('carta'))+'</span></div>' +
@@ -475,8 +482,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
                '<div class="tri" aria-hidden="true"><span></span><span></span><span></span></div>' +
                '<p>'+introText(L)+'</p>' +
                '<div class="cover-actions"><button class="start" type="button" id="start">'+t('start')+'</button>' +
-               (L.depliant ? '<a class="dl-dep" href="'+esc(L.depliant)+'" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(cur === 'mantecato' ? t('depMant') : ((L.dolciaria || L.catering || L.cornetteria) ? t('depDolc') : t('dep')))+'</a>' : '') + '</div></div>';
-      } else if (p.cod || p.codF || p.lista) {
+               (L.depliant ? '<a class="dl-dep" href="'+esc(L.depliant)+'" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(cur === 'mantecato' ? t('depMant') : ((L.dolciaria || L.catering || L.cornetteria || L.sfogliami) ? t('depDolc') : t('dep')))+'</a>' : '') + '</div></div>';
+      } else if (p.cod || p.codF || p.lista || p.ripieno) {
         var num = filtering() ? page + 1 : page;
         var eti = L10(p.eti), ask = './?richiesta=' + encodeURIComponent(t('askMsg')(p.nome, p.cod)) + '#dove';
         var sp = specOf(p), hasSp = sp.peso || sp.pz || sp.conf;
@@ -487,6 +494,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
                '<h2 class="pname">'+esc(p.nome)+'</h2>' +
                (hasSp ? '<dl class="specs">'+(sp.peso ? '<div class="spec"><dt>'+esc(t('weight'))+'</dt><dd>'+esc(sp.peso)+'</dd></div>' : '')+(sp.conf ? '<div class="spec"><dt>'+esc(t('conf'))+'</dt><dd>'+esc(sp.conf)+'</dd></div>' : '')+(sp.pz ? '<div class="spec"><dt>'+esc(t('pz'))+'</dt><dd>'+esc(un(sp.pz))+'</dd></div>' : '')+'</dl>' : '<p class="nota">'+esc(L10(p.fmt))+'</p>') +
                (p.sg && p.eti && p.eti.it !== 'SENZA GLUTINE' ? '<span class="badge-sg">'+esc(t('sg'))+'</span>' : '') +
+               (p.ripieno ? '<p class="pdesc">'+esc(L10(p.ripieno))+'</p>' : '') +
+               (p.veg || p.ordine ? '<div class="pills-sf">'+(p.veg ? '<span class="badge-sg badge-veg">'+esc(t('veg'))+'</span>' : '')+(p.ordine ? '<span class="badge-ord">'+esc(t('ord'))+'</span>' : '')+'</div>' : '') +
                (p.lista ? '<div class="formati"><h3>'+esc(L10(p.lista.t))+'</h3><ul class="chips">' + p.lista.items.map(function(r){ var inf = L10(r.info || ''); return '<li>'+esc(r.nome)+(inf ? ' · '+esc(inf) : '')+'</li>'; }).join('') + '</ul></div>' : '') +
                (p.ricariche && p.ricariche.length ? '<div class="formati"><h3>'+esc(t('ric'))+'</h3><ul class="chips">' + p.ricariche.map(function(r){ return '<li>'+esc(r.nome)+' · '+r.pz+' '+esc(t('pcs'))+'</li>'; }).join('') + '</ul></div>' : '') +
                '<span class="folio">'+String(num*2+1).padStart(2,'0')+'</span></div>';
@@ -529,9 +538,9 @@ footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--mute
     var off = filtering() ? 0 : 1;
     var lastG = null;
     $('grid').innerHTML = list.length ? list.map(function(p,i){
-      if (p.cod || p.codF || p.lista) {
-        var head = p.gruppo !== lastG ? '<h3 class="ggroup">'+esc(p.gruppo)+'</h3>' : ''; lastG = p.gruppo;
-        return head + '<button type="button" class="gcard" data-i="'+(i+off)+'"><div class="ph"><img src="'+esc(tn(p.img))+'" alt="'+esc(p.nome)+'" loading="lazy">'+(p.eti ? '<span class="ribbon">'+esc(L10(p.eti))+'</span>' : '')+'</div><div class="tx"><span class="gmarca">'+esc(p.marca)+'</span><h3>'+esc(p.nome)+'</h3><span class="meta">'+(function(){ var sp = specOf(p), a = [sp.peso || sp.conf, sp.pz && un(sp.pz)].filter(Boolean); return esc(a.length ? a.join(' · ') : L10(p.fmt)); })()+'</span>'+'</div></button>';
+      if (p.cod || p.codF || p.lista || p.ripieno) {
+        var gr = L10(p.gruppo), head = gr !== lastG ? '<h3 class="ggroup">'+esc(gr)+'</h3>' : ''; lastG = gr;
+        return head + '<button type="button" class="gcard" data-i="'+(i+off)+'"><div class="ph"><img src="'+esc(tn(p.img))+'" alt="'+esc(p.nome)+'" loading="lazy">'+(p.eti ? '<span class="ribbon">'+esc(L10(p.eti))+'</span>' : '')+'</div><div class="tx"><span class="gmarca">'+esc(p.marca)+'</span><h3>'+esc(p.nome)+'</h3><span class="meta">'+(function(){ var sp = specOf(p), a = [sp.peso || sp.conf, sp.pz && un(sp.pz)].filter(Boolean); return esc(a.length ? a.join(' · ') : L10(p.fmt)); })()+'</span>'+(p.ripieno ? '<span class="rip">'+esc(L10(p.ripieno))+'</span>' : '')+(p.veg || p.ordine ? '<span class="gpills">'+(p.veg ? '<span class="sg veg">'+esc(t('veg'))+'</span>' : '')+(p.ordine ? '<span class="ord">'+esc(t('ord'))+'</span>' : '')+'</span>' : '')+'</div></button>';
       }
       return '<button type="button" class="gcard" data-i="'+(i+off)+'"><div class="ph"><img src="'+esc(tn(p.img))+'" alt="'+esc(p.nome)+'" loading="lazy"></div><div class="tx"><h3>'+esc(p.nome)+'</h3><span class="meta">'+[p.peso, p.pz].filter(Boolean).map(function(x){ return esc(un(x)); }).join(' · ')+'</span>'+(p.sg ? '<span class="sg">'+esc(t('sg'))+'</span>' : '')+'</div></button>';
     }).join('') : '<p class="empty">'+esc(t('none'))+'</p>';
