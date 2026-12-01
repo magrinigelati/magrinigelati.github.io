@@ -153,7 +153,7 @@ window.CATALOGO.sfogliami = {
    }
   },
   {
-   "img": "img/catalogo/sfogliami/croissant-night-vuoto-curvo.webp",
+   "img": "img/catalogo/sfogliami/croissant-night-vuoto-curvo-v2.webp",
    "nome": "Croissant Night vuoto curvo",
    "sg": false,
    "marca": "Sfogliami",
