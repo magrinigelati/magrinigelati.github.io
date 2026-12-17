@@ -25,24 +25,6 @@
 (function(){ var d=document.documentElement, t=null, l=null; try{ t=localStorage.getItem('mg-theme'); localStorage.removeItem('mg-lang'); l=sessionStorage.getItem('mg-lang'); }catch(e){} d.setAttribute('data-theme', t==='light' ? 'light' : 'dark');
   if(l!=='en'&&l!=='fr'&&l!=='es') l='it'; d.setAttribute('data-lang',l); d.lang=l; })();
 </script>
-<script>
-/* ===== TEMA DI NATALE =====
-   Si accende da solo ogni anno dal 1° dicembre al 6 gennaio compresi.
-   Per cambiare le date: modificare "dal" e "al" qui sotto (mese-giorno).
-   Per provarlo in un altro periodo: aggiungere ?natale=1 all'indirizzo (?natale=0 lo spegne).
-   I colori stanno in natale/natale.css. */
-(function(){
-  var NATALE = { dal:"12-01", al:"01-06" };
-  var d = new Date(), oggi = ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
-  var acceso = NATALE.dal <= NATALE.al ? (oggi >= NATALE.dal && oggi <= NATALE.al) : (oggi >= NATALE.dal || oggi <= NATALE.al);
-  var prova = location.search.match(/[?&]natale=([01])/); if (prova) acceso = prova[1] === "1";
-  if (!acceso) return;
-  var h = document.documentElement, head = document.head || document.getElementsByTagName("head")[0];
-  h.classList.add("natale");
-  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "natale/natale.css"; head.appendChild(css);
-  var js = document.createElement("script"); js.src = "natale/natale.js"; js.defer = true; head.appendChild(js);
-})();
-</script>
 <style>
 /* font ospitati sul sito (nessuna richiesta a server esterni) */
 @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
