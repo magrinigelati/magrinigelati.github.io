@@ -1,0 +1,206 @@
+/* =====================================================================
+   TEMA DI NATALE - www.magrinigelati.it
+   Si carica SOLO nel periodo di Natale (vedi lo script "TEMA DI NATALE"
+   in testa a index.html e catalogo.html). Ogni regola parte da
+   html.natale: fuori periodo questo file non viene nemmeno scaricato
+   e il sito resta identico a sempre.
+
+   COLORI: si cambiano qui sotto, nelle variabili --n-...
+   ===================================================================== */
+html.natale{
+  /* --- tema chiaro --- */
+  --n-sfondo:#ffffff;            /* sfondo pagina */
+  --n-testata-1:#e02a36;         /* testata, sfumatura in alto */
+  --n-testata-2:#c41a27;         /* testata, sfumatura in basso */
+  --n-box-1:#e02a36;             /* riquadro principale e pulsanti, in alto */
+  --n-box-2:#b8151f;             /* riquadro principale e pulsanti, in basso */
+  --n-bordo:#d1202f;             /* bordino rosso dei riquadri */
+  --n-filo:#e8b931;              /* filo oro dentro i riquadri */
+  --n-accento:#c81d2b;           /* link e pulsanti secondari */
+  --n-barra-tel:#d1202f;         /* barra del telefono (theme-color) */
+  /* --- tema scuro --- */
+  --n-s-sfondo:#0c1428;
+  --n-s-riquadri:#152040;
+  --n-s-testo:#e8edfa;
+  --n-s-testo-2:#9aa8cc;
+  --n-s-bordi:#24325a;
+  --n-s-testata:#16295e;         /* testata blu notte (anche barra del telefono) */
+  --n-s-oro:#f2b705;             /* riquadro principale e pulsanti */
+  --n-s-oro-testo:#14213d;
+  --n-s-stellina:#ffe9a8;        /* puntini dorati del cielo */
+  /* --- comuni --- */
+  --n-stella:#f6c84c;            /* stella cometa e stellina dell'etichetta */
+}
+
+/* ---------------------------------------------------------------------
+   TEMA CHIARO
+   --------------------------------------------------------------------- */
+html.natale[data-theme="light"]{
+  --bg:var(--n-sfondo);
+  --n-cornice:inset 0 0 0 2px var(--n-bordo), inset 0 0 0 5px #fff, inset 0 0 0 6px var(--n-filo);
+}
+
+/* testata rossa */
+html.natale[data-theme="light"] .site-header,
+html.natale[data-theme="light"] .top{
+  background:linear-gradient(180deg,var(--n-testata-1),var(--n-testata-2));
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:0;color:#fff;--focus:#fff;
+}
+html.natale[data-theme="light"] .site-header::after,
+html.natale[data-theme="light"] .top::after{
+  /* smerlo: mezze lune del colore della pagina sul bordo inferiore */
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:7px;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%, var(--bg) 5.5px, transparent 6px) 0 0 / 16px 7px repeat-x;
+}
+html.natale[data-theme="light"] .top{position:sticky}
+html.natale[data-theme="light"] .site-header .brand,
+html.natale[data-theme="light"] .top .brand,
+html.natale[data-theme="light"] .site-header .nav a,
+html.natale[data-theme="light"] .site-header .nav a.cta{color:#fff}
+html.natale[data-theme="light"] .site-header .brand small{color:rgba(255,255,255,.82)}
+html.natale[data-theme="light"] .site-header .nav a:hover{background:rgba(255,255,255,.16)}
+html.natale[data-theme="light"] .site-header .nav a.cta:hover{background:transparent}
+html.natale[data-theme="light"] .site-header .nav a.cta::before{background:rgba(255,255,255,.45)}
+html.natale[data-theme="light"] .site-header .brand img,
+html.natale[data-theme="light"] .top .brand img{background:#FFF8D6;border-radius:8px;padding:3px}
+html.natale[data-theme="light"] .site-header .lang,
+html.natale[data-theme="light"] .top .lang,
+html.natale[data-theme="light"] .site-header .theme-btn,
+html.natale[data-theme="light"] .top .theme-btn,
+html.natale[data-theme="light"] .top .back{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+html.natale[data-theme="light"] .site-header .lang button,
+html.natale[data-theme="light"] .top .lang button{color:rgba(255,255,255,.9)}
+html.natale[data-theme="light"] .site-header .lang button[aria-pressed="true"],
+html.natale[data-theme="light"] .top .lang button[aria-pressed="true"]{background:#fff;color:var(--n-testata-2)}
+
+/* riquadri: bordino rosso con filo oro all'interno */
+html.natale[data-theme="light"] .card,
+html.natale[data-theme="light"] .novita-card:not(.feat),
+html.natale[data-theme="light"] .cert,
+html.natale[data-theme="light"] .rev,
+html.natale[data-theme="light"] .rev-score,
+html.natale[data-theme="light"] .gcard{box-shadow:var(--n-cornice), var(--shadow)}
+html.natale[data-theme="light"] .card:hover{box-shadow:var(--n-cornice), var(--shadow-lift)}
+html.natale[data-theme="light"] .cert,
+html.natale[data-theme="light"] .rev{border-top:0;border-radius:var(--radius)}
+html.natale[data-theme="light"] .gcard{padding:6px}
+html.natale[data-theme="light"] .gcard .ph{border-radius:8px 8px 0 0}
+
+/* colore d'accento */
+html.natale[data-theme="light"] main a{color:var(--n-accento)}
+html.natale[data-theme="light"] .conc-form aside a{color:var(--giallo)}
+html.natale[data-theme="light"] .btn-ghost{border-color:var(--n-accento);color:var(--n-accento)}
+html.natale[data-theme="light"] .btn-primary,
+html.natale[data-theme="light"] .lines button[aria-pressed="true"]{background:linear-gradient(180deg,var(--n-box-1),var(--n-box-2));border-color:var(--n-box-2);color:#fff}
+
+/* riquadro principale: card del Tronchetto nelle Novità */
+html.natale .novita-card.feat{position:relative;overflow:hidden;isolation:isolate}
+html.natale[data-theme="light"] .novita-card.feat{background:linear-gradient(180deg,var(--n-box-1),var(--n-box-2));color:#fff}
+html.natale[data-theme="light"] .novita-card.feat h3{color:#fff}
+html.natale[data-theme="light"] .novita-card.feat p{color:rgba(255,255,255,.9)}
+html.natale[data-theme="light"] .novita-card.feat .fmt{background:rgba(255,255,255,.18);color:#fff}
+html.natale[data-theme="light"] .novita-card.feat .feat-link{color:#fff}
+html.natale[data-theme="light"] .novita-card.feat::before,
+html.natale[data-theme="light"] .novita-card.feat::after{
+  /* grandi fiocchi di neve sul lato destro, dietro al testo e tagliati dal bordo */
+  content:"";position:absolute;z-index:-1;pointer-events:none;opacity:.35;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cg id='b'%3E%3Cpath d='M0 0V-46M0-16l-9-9M0-16l9-9M0-31l-7-7M0-31l7-7'/%3E%3C/g%3E%3Cuse href='%23b' transform='rotate(60)'/%3E%3Cuse href='%23b' transform='rotate(120)'/%3E%3Cuse href='%23b' transform='rotate(180)'/%3E%3Cuse href='%23b' transform='rotate(240)'/%3E%3Cuse href='%23b' transform='rotate(300)'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html.natale[data-theme="light"] .novita-card.feat::before{width:260px;height:260px;right:-130px;top:-90px}
+html.natale[data-theme="light"] .novita-card.feat::after{width:170px;height:170px;right:-70px;bottom:-60px;opacity:.3;transform:rotate(15deg)}
+html.natale[data-theme="light"] .novita-card.feat .feat-tx{position:relative}
+@media (min-width:900px){
+  html.natale[data-theme="light"] .novita-card.feat{padding-right:120px}
+}
+@media (max-width:899px){
+  html.natale[data-theme="light"] .novita-card.feat{padding-bottom:40px}
+  html.natale[data-theme="light"] .novita-card.feat::before{width:180px;height:180px;right:-90px;top:-70px}
+  html.natale[data-theme="light"] .novita-card.feat::after{width:130px;height:130px;right:-65px;bottom:-65px}
+}
+
+/* ---------------------------------------------------------------------
+   TEMA SCURO: notte di Natale, sui blu
+   --------------------------------------------------------------------- */
+html.natale[data-theme="dark"]{
+  --bg:var(--n-s-sfondo); --bg-alt:#101a35; --surface:var(--n-s-riquadri);
+  --crema:#1a2750; --crema-2:#21305e; --blu-soft:#1a2750;
+  --ink:var(--n-s-testo); --muted:var(--n-s-testo-2); --line:var(--n-s-bordi); --bianco-flag:var(--n-s-testo);
+}
+/* testata blu notte con cielo stellato */
+html.natale[data-theme="dark"] .site-header,
+html.natale[data-theme="dark"] .top{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background-color:var(--n-s-testata);
+  background-image:
+    radial-gradient(1.4px 1.4px at 6% 28%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 17% 72%, rgba(255,255,255,.8) 60%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 29% 40%, var(--n-s-stellina) 60%, transparent 100%),
+    radial-gradient(1px 1px at 41% 18%, #fff 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 52% 80%, rgba(255,255,255,.75) 60%, transparent 100%),
+    radial-gradient(1px 1px at 63% 35%, #fff 60%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 74% 66%, var(--n-s-stellina) 60%, transparent 100%),
+    radial-gradient(1px 1px at 85% 22%, rgba(255,255,255,.85) 60%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 94% 58%, #fff 60%, transparent 100%);
+  background-size:420px 100%;
+  border-bottom-color:var(--n-s-bordi);
+}
+html.natale[data-theme="dark"] .site-header .lang,
+html.natale[data-theme="dark"] .site-header .theme-btn,
+html.natale[data-theme="dark"] .top .lang,
+html.natale[data-theme="dark"] .top .theme-btn{background:rgba(12,20,40,.55)}
+/* stelline sparse sullo sfondo della pagina, molto leggere */
+html.natale[data-theme="dark"] body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 37% 64%, #fff 60%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 58% 26%, var(--n-s-stellina) 60%, transparent 100%),
+    radial-gradient(1px 1px at 81% 78%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 92% 12%, #fff 60%, transparent 100%);
+  background-size:520px 520px;
+}
+/* riquadro principale e pulsanti: oro */
+html.natale[data-theme="dark"] .novita-card.feat{background:var(--n-s-oro);color:var(--n-s-oro-testo)}
+html.natale[data-theme="dark"] .novita-card.feat h3,
+html.natale[data-theme="dark"] .novita-card.feat p,
+html.natale[data-theme="dark"] .novita-card.feat .feat-link{color:var(--n-s-oro-testo)}
+html.natale[data-theme="dark"] .novita-card.feat .fmt{background:rgba(20,33,61,.12);color:var(--n-s-oro-testo)}
+html.natale[data-theme="dark"] .novita-card.feat .badge-new{background:var(--n-s-oro-testo);color:var(--n-s-oro)}
+html.natale[data-theme="dark"] .btn-primary,
+html.natale[data-theme="dark"] .lines button[aria-pressed="true"]{background:var(--n-s-oro);border-color:var(--n-s-oro);color:var(--n-s-oro-testo)}
+
+/* ---------------------------------------------------------------------
+   STELLA COMETA (inserita da natale.js)
+   --------------------------------------------------------------------- */
+.n-cometa{position:absolute;pointer-events:none;width:96px;height:auto;opacity:.75}
+html.natale .hero-copy{position:relative}
+html.natale .hero-copy > .n-cometa{top:-26px;right:2%;animation:none}
+html.natale .head .wrap{position:relative}
+html.natale .head .wrap > .n-cometa{top:6px;right:clamp(16px,3.5vw,40px)}
+@media (max-width:560px){
+  .n-cometa{width:72px}
+  html.natale .hero-copy > .n-cometa{top:-22px;right:0}
+}
+
+/* ---------------------------------------------------------------------
+   ETICHETTA "BUONE FESTE" (inserita da natale.js)
+   --------------------------------------------------------------------- */
+.n-auguri{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:14px;padding:7px 14px;border-radius:999px;font:600 .86rem/1.2 var(--f-body);background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.n-auguri svg{width:15px;height:15px;flex-shrink:0}
+html.natale[data-theme="light"] .n-auguri{border-color:var(--n-bordo);color:var(--n-accento)}
+footer .wrap > .n-auguri{justify-self:start}
+
+/* ---------------------------------------------------------------------
+   NEVICATA (i fiocchi li crea natale.js)
+   --------------------------------------------------------------------- */
+.n-neve{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.n-neve i{position:absolute;top:0;display:block;border-radius:50%;background:#fff;opacity:.9;will-change:transform;
+  animation:n-cade var(--t,16s) linear var(--r,0s) infinite}
+html.natale[data-theme="light"] .n-neve i{box-shadow:0 0 0 .6px #f1b3ba, 0 0 3px rgba(209,32,47,.22)}
+@keyframes n-cade{
+  0%  {transform:translate3d(0,-12px,0)}
+  50% {transform:translate3d(calc(var(--dx,20px) * -.6),50vh,0)}
+  100%{transform:translate3d(var(--dx,20px),calc(100vh + 12px),0)}
+}
+@media (prefers-reduced-motion: reduce){ .n-neve{display:none} }
