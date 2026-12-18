@@ -983,7 +983,7 @@ window.CATALOGO = {
     "sg": true
    },
    {
-    "img": "img/catalogo/giochi/coppa-air-plane.webp",
+    "img": "img/catalogo/giochi/coppa-air-plane-v2.webp",
     "nome": "Coppa Air Plane",
     "peso": "90 g",
     "pz": "5 pz",
