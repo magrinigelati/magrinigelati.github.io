@@ -8,48 +8,28 @@
 <meta name="description" content="Informativa privacy e cookie dei portali aziendali di Magrini R. & Ceci G. snc.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<script>
-(function(){ var t=null; try{ t=localStorage.getItem('mg-theme'); }catch(e){} document.documentElement.setAttribute('data-theme', t==='dark' ? 'dark' : 'light'); })();
-</script>
 <style>
 @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2")}
-:root{
-  --bg:#FFFCF2; --surface:#FFFFFF; --crema:#FFF4BD; --giallo:#FCC80B; --blu:#2447A0; --ink:#1A2240; --muted:#586080; --line:#EADFBF; --focus:#2447A0;
-  --f-display:"Young Serif", Georgia, serif; --f-body:"Figtree","Segoe UI",system-ui,sans-serif; --f-mono:"DM Mono",ui-monospace,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0E1430; --surface:#172047; --crema:#1D285A; --blu:#A3B7FF; --ink:#F3F0E2; --muted:#AEB5D2; --line:#29346A; --focus:#FCC80B; }
-}
-:root[data-theme="dark"]{ color-scheme:dark; --bg:#0E1430; --surface:#172047; --crema:#1D285A; --blu:#A3B7FF; --ink:#F3F0E2; --muted:#AEB5D2; --line:#29346A; --focus:#FCC80B; }
+:root{color-scheme:light;--verde:#1f7a4d;--verde-a:#1b6b45;--verde-b:#34b758;--sfondo:#dcebe2;--ink:#222;--grigio:#5a665f;--bordo:#cfe3d6}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
-a{color:var(--blu)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:860px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
-.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px;max-width:1100px}
-.top .brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ink)}
-.top .brand img{height:44px;width:auto}
-:root[data-theme="dark"] .top .brand img{background:#FFF8D6;border-radius:8px;padding:3px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top .brand img{background:#FFF8D6;border-radius:8px;padding:3px}}
-.back{font-weight:600;font-size:.95rem;text-decoration:none;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}
-.back:hover{border-color:var(--blu);color:var(--blu)}
-main{padding-block:clamp(32px,5vw,64px)}
-.eyebrow{font:500 .78rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font:400 clamp(2rem,1.4rem + 2.4vw,3.2rem)/1.1 var(--f-display);color:var(--blu);margin:10px 0 8px}
-h2{font:400 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.2 var(--f-display);margin:44px 0 10px;scroll-margin-top:90px}
-h3{font-size:1.02rem;margin:22px 0 6px}
-p,li{color:var(--ink)}
-.muted{color:var(--muted)}
-.box{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tw{overflow-x:auto}
-footer{border-top:1px solid var(--line);padding-block:24px 34px;color:var(--muted);font-size:.88rem}
+body{margin:0;background:var(--sfondo);color:var(--ink);font:400 16px/1.6 "Figtree","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--verde-b);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:820px;margin-inline:auto;padding-inline:14px}
+.top{background:linear-gradient(100deg,var(--verde-a),var(--verde) 55%,var(--verde-b))}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px}
+.top .brand{display:flex;background:#fff;border-radius:10px;padding:4px 7px}
+.top .brand img{height:38px;width:auto;display:block}
+.back{font-weight:600;text-decoration:none;padding:9px 16px;border-radius:10px;background:#fff;color:var(--verde)}
+main{padding-block:16px 8px}
+.foglio{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:22px clamp(18px,4vw,36px) 26px;box-shadow:0 2px 10px rgba(20,60,40,.08)}
+h1{font-size:clamp(1.35rem,1.1rem + 1.2vw,1.7rem);line-height:1.3;font-weight:600;color:var(--verde);margin:0 0 12px}
+h2{font-size:1.1rem;line-height:1.35;font-weight:600;color:var(--verde);margin:26px 0 6px}
+h3{font-size:1rem;font-weight:600;margin:16px 0 4px}
+p{margin:0 0 10px}ul{margin:4px 0 10px;padding-left:20px}li{margin-bottom:6px}
+.muted{color:var(--grigio)}
+footer{padding-block:12px 28px;color:var(--grigio);font-size:.82rem;text-align:center}
 </style>
 <script>
 /* aperta dentro un portale: niente intestazione del sito, si chiude dal portale. Aperta da sola: si torna al portale da cui si arriva */
@@ -66,22 +46,19 @@ addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.ba
   </div>
 </header>
 
-<main class="wrap">
-  <span class="eyebrow">Privacy e cookie dei portali</span>
+<main class="wrap"><div class="foglio">
   <h1>Informativa sul trattamento dei dati personali</h1>
   <p class="muted">Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR), per chi usa i nostri portali Comodati, Commerciale, F-gas e Schede di produzione e per i clienti i cui dati vi sono registrati. Ultimo aggiornamento: 23 dicembre 2026.</p>
   <p>Il Portale Buste Paga ha una sua informativa, che si legge in fondo a quel portale. Per il sito pubblico vale l'<a href="privacy.html" target="_blank" rel="noopener">informativa del sito</a>.</p>
 
-  <h2 id="titolare">Titolare del trattamento</h2>
-  <div class="box">
-    <strong>Magrini R. &amp; Ceci G. snc</strong><br>
+  <h2 id="titolare">1. Titolare del trattamento</h2>
+  <p><strong>Magrini R. &amp; Ceci G. snc</strong><br>
     Via Norvegia, 5, 64026 Roseto degli Abruzzi (TE)<br>
     P.IVA, C.F. e n. Registro Imprese 00257660670 · REA TE-70091<br>
     PEC: magrinigelati@pec.it<br>
-    Email: <a href="mailto:info@magrinigelati.it">info@magrinigelati.it</a> · Tel. <a href="tel:+390858941066">085 894 1066</a>
-  </div>
+    Email: <a href="mailto:info@magrinigelati.it">info@magrinigelati.it</a> · Tel. <a href="tel:+390858941066">085 894 1066</a></p>
 
-  <h2 id="dati">Quali dati trattiamo e perché</h2>
+  <h2 id="dati">2. Quali dati trattiamo e perché</h2>
   <p>I portali sono strumenti di lavoro riservati: vi accede solo chi ha ricevuto le credenziali dall'azienda.</p>
 
   <h3>Chi usa i portali (personale, agenti, padroncini, autisti e tecnici)</h3>
@@ -103,10 +80,10 @@ addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.ba
   <h3>Schede di produzione</h3>
   <p>Il portale si apre con un PIN di reparto, uguale per tutti: non registra chi lo usa.</p>
 
-  <h2 id="posizione">Posizione e Google Maps</h2>
+  <h2 id="posizione">3. Posizione e Google Maps</h2>
   <p><strong>I portali non chiedono e non registrano la posizione di chi li usa.</strong> Il pulsante "Portami lì" apre Google Maps con l'indirizzo del cliente: da quel momento la posizione è usata solo da Google Maps, sul telefono, secondo l'<a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">informativa di Google</a>.</p>
 
-  <h2 id="destinatari">Chi può vedere i dati</h2>
+  <h2 id="destinatari">4. Chi può vedere i dati</h2>
   <p>I dati sono visibili al personale autorizzato e, secondo il ruolo, ad agenti, autisti e tecnici. Non li vendiamo e non li diffondiamo. Possono essere comunicati a enti e autorità quando la legge lo prevede. Ci appoggiamo a questi fornitori tecnici:</p>
   <ul>
     <li><strong>Supabase:</strong> archivio dei dati e accessi dei portali Comodati, Commerciale e F-gas, su server nell'Unione europea (Francoforte).</li>
@@ -117,22 +94,22 @@ addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.ba
   </ul>
   <p>Alcuni di questi fornitori hanno sede negli Stati Uniti. Gli eventuali trasferimenti fuori dall'Unione europea avvengono secondo il Capo V del GDPR (decisioni di adeguatezza o clausole contrattuali standard).</p>
 
-  <h2 id="conservazione">Per quanto tempo</h2>
+  <h2 id="conservazione">5. Per quanto tempo</h2>
   <p>Conserviamo i dati per la durata del rapporto di lavoro, di collaborazione o commerciale e, dopo la sua fine, per il tempo richiesto dagli obblighi di legge e dai termini di prescrizione. Gli accessi non più necessari vengono disattivati.</p>
 
-  <h2 id="obbligo">Se i dati non vengono forniti</h2>
+  <h2 id="obbligo">6. Se i dati non vengono forniti</h2>
   <p>I dati di accesso sono necessari per usare i portali. Per i clienti, i dati anagrafici servono a gestire il rapporto; cellulare, referente e orari sono facoltativi e servono a organizzare meglio consegne e ritiri. Non prendiamo decisioni automatizzate e non creiamo profili.</p>
 
-  <h2 id="diritti">I tuoi diritti</h2>
+  <h2 id="diritti">7. I tuoi diritti</h2>
   <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in formato portabile (articoli 15-22 GDPR), scrivendo a <a href="mailto:info@magrinigelati.it">info@magrinigelati.it</a>. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
 
-  <h2 id="cookie">Cookie</h2>
+  <h2 id="cookie">8. Cookie</h2>
   <p><strong>I portali non usano cookie di profilazione né strumenti di tracciamento o statistica.</strong> Per questo non compare alcun banner di consenso.</p>
   <p>Usano solo la memoria del browser, per ciò che serve a farli funzionare: mantenere l'accesso dopo il login, ricordare le preferenze (per esempio il tema o l'avviso di installazione), conservare le bozze e, nel Portale comodati, tenere una copia dei dati per lavorare senza linea e i ritiri in attesa di invio. Sono strumenti tecnici che non richiedono consenso.</p>
 
-  <h2 id="modifiche">Modifiche</h2>
+  <h2 id="modifiche">9. Modifiche</h2>
   <p>Possiamo aggiornare questa informativa quando cambiano i portali o la normativa. La data dell'ultimo aggiornamento è indicata in alto.</p>
-</main>
+</div></main>
 
 <footer><div class="wrap">Magrini R. &amp; Ceci G. snc · Via Norvegia 5, 64026 Roseto degli Abruzzi (TE) · P.IVA 00257660670 · REA TE-70091 · PEC magrinigelati@pec.it</div></footer>
 </body>
