@@ -38,6 +38,8 @@ if(window.top!==window){document.documentElement.classList.add('dentro');
 addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.back'),m=/^https?:\/\/[^\/]*magrinigelati\.it\/(comodati|fgas|commerciale|produzione|portale)\//.exec(document.referrer);if(m){b.href=m[0];b.textContent='\u2190 Torna al portale'}b.hidden=false});
 </script>
 <style>.dentro .top{display:none}</style>
+<script>/* ogni portale ha la sua informativa: dal vecchio indirizzo si passa a quella giusta */
+var p=/^https?:\/\/[^\/]*magrinigelati\.it\/(comodati|fgas|commerciale|produzione)\//.exec(document.referrer);if(p)location.replace('privacy-'+p[1]+'.html'+location.hash)</script>
 </head>
 <body>
 <header class="top">
@@ -48,68 +50,15 @@ addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.ba
 </header>
 
 <main class="wrap"><div class="foglio">
-  <h1>Informativa sul trattamento dei dati personali</h1>
-  <p class="muted">Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR), per chi usa i nostri portali Comodati, Commerciale, F-gas e Schede di produzione e per i clienti i cui dati vi sono registrati. Ultimo aggiornamento: 23 dicembre 2026.</p>
-  <p>Il Portale Buste Paga ha una sua informativa, che si legge in fondo a quel portale. Per il sito pubblico vale l'<a href="privacy.html" target="_blank" rel="noopener">informativa del sito</a>.</p>
-
-  <h2 id="titolare">1. Titolare del trattamento</h2>
-  <p><strong>Magrini R. &amp; Ceci G. snc</strong><br>
-    Via Norvegia, 5, 64026 Roseto degli Abruzzi (TE)<br>
-    P.IVA, C.F. e n. Registro Imprese 00257660670 · REA TE-70091<br>
-    PEC: magrinigelati@pec.it<br>
-    Email: <a href="mailto:info@magrinigelati.it">info@magrinigelati.it</a> · Tel. <a href="tel:+390858941066">085 894 1066</a></p>
-
-  <h2 id="dati">2. Quali dati trattiamo e perché</h2>
-  <p>I portali sono strumenti di lavoro riservati: vi accede solo chi ha ricevuto le credenziali dall'azienda.</p>
-
-  <h3>Chi usa i portali (personale, agenti, padroncini, autisti e tecnici)</h3>
+  <h1>Informative privacy dei portali</h1>
+  <p>Ogni portale ha la sua informativa:</p>
   <ul>
-    <li><strong>Dati di accesso:</strong> nome, nome utente, ruolo e password, che è conservata in forma cifrata e non è leggibile da noi.</li>
-    <li><strong>Attività nei portali:</strong> le operazioni registrate (ordini, movimenti, richieste, ritiri, interventi), con data e autore. Il Portale commerciale registra anche data e ora degli accessi e tipo di dispositivo.</li>
-    <li><strong>Firma e patentino:</strong> la firma di autisti e tecnici, se inserita, è riportata su ricevute e schede di intervento. Per i tecnici F-gas sono registrati anche numero e scadenza del certificato.</li>
+    <li><a href="privacy-comodati.html">Portale comodati</a></li>
+    <li><a href="privacy-commerciale.html">Portale commerciale</a></li>
+    <li><a href="privacy-fgas.html">Portale F-gas</a></li>
+    <li><a href="privacy-produzione.html">Schede di produzione</a></li>
   </ul>
-  <p>Questi dati servono a svolgere il rapporto di lavoro o di collaborazione (art. 6, par. 1, lett. b GDPR), a rispettare gli obblighi di legge, per esempio sui gas fluorurati (lett. c), e a garantire la sicurezza dei portali e la correttezza delle registrazioni (legittimo interesse, lett. f).</p>
-
-  <h3>Clienti e loro referenti</h3>
-  <ul>
-    <li><strong>Anagrafica e contatti:</strong> ragione sociale, indirizzo, telefono, cellulare, email, nome del referente, orari e giorni di chiusura.</li>
-    <li><strong>Rapporto commerciale:</strong> ordini, attrezzature in comodato d'uso, consegne, ritiri, riparazioni e relative note.</li>
-    <li><strong>Ricevuta di ritiro:</strong> nome e firma di chi consegna l'attrezzatura, foto e matricola dell'attrezzatura.</li>
-  </ul>
-  <p>I dati arrivano dal cliente, dal nostro gestionale o dall'agente di zona. Servono a gestire il rapporto contrattuale e i relativi obblighi di legge (lett. b e c) e a documentare consegne e ritiri delle attrezzature di nostra proprietà (legittimo interesse, lett. f).</p>
-
-  <h3>Schede di produzione</h3>
-  <p>Il portale si apre con un PIN di reparto, uguale per tutti: non registra chi lo usa.</p>
-
-  <h2 id="posizione">3. Posizione e Google Maps</h2>
-  <p><strong>I portali non chiedono e non registrano la posizione di chi li usa.</strong> Il pulsante "Portami lì" apre Google Maps con l'indirizzo del cliente: da quel momento la posizione è usata solo da Google Maps, sul telefono, secondo l'<a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">informativa di Google</a>.</p>
-
-  <h2 id="destinatari">4. Chi può vedere i dati</h2>
-  <p>I dati sono visibili al personale autorizzato e, secondo il ruolo, ad agenti, autisti e tecnici. Non li vendiamo e non li diffondiamo. Possono essere comunicati a enti e autorità quando la legge lo prevede. Ci appoggiamo a questi fornitori tecnici:</p>
-  <ul>
-    <li><strong>Supabase:</strong> archivio dei dati e accessi dei portali Comodati, Commerciale e F-gas, su server nell'Unione europea (Francoforte).</li>
-    <li><strong>Cloudflare:</strong> archivio delle schede di produzione.</li>
-    <li><strong>GitHub Pages:</strong> pubblicazione delle pagine, senza i dati dei portali. Registra dati tecnici come indirizzo IP e ora della richiesta.</li>
-    <li><strong>Google Fonts, jsDelivr e Cloudflare (cdnjs):</strong> caratteri e componenti delle pagine. Ricevono l'indirizzo IP del dispositivo quando la pagina si apre.</li>
-    <li><strong>Posta elettronica aziendale</strong> e, come riserva, <strong>Brevo:</strong> invio di avvisi e ricevute.</li>
-  </ul>
-  <p>Alcuni di questi fornitori hanno sede negli Stati Uniti. Gli eventuali trasferimenti fuori dall'Unione europea avvengono secondo il Capo V del GDPR (decisioni di adeguatezza o clausole contrattuali standard).</p>
-
-  <h2 id="conservazione">5. Per quanto tempo</h2>
-  <p>Conserviamo i dati per la durata del rapporto di lavoro, di collaborazione o commerciale e, dopo la sua fine, per il tempo richiesto dagli obblighi di legge e dai termini di prescrizione. Gli accessi non più necessari vengono disattivati.</p>
-
-  <h2 id="obbligo">6. Se i dati non vengono forniti</h2>
-  <p>I dati di accesso sono necessari per usare i portali. Per i clienti, i dati anagrafici servono a gestire il rapporto; cellulare, referente e orari sono facoltativi e servono a organizzare meglio consegne e ritiri. Non prendiamo decisioni automatizzate e non creiamo profili.</p>
-
-  <h2 id="diritti">7. I tuoi diritti</h2>
-  <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in formato portabile (articoli 15-22 GDPR), scrivendo a <a href="mailto:info@magrinigelati.it">info@magrinigelati.it</a>. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
-
-  <h2 id="cookie">8. Cookie</h2>
-  <p><strong>I portali non usano cookie di profilazione né strumenti di tracciamento o statistica.</strong> Per questo non compare alcun banner di consenso.</p>
-  <p>Usano solo la memoria del browser, per ciò che serve a farli funzionare: mantenere l'accesso dopo il login, ricordare le preferenze (per esempio il tema o l'avviso di installazione), conservare le bozze e, nel Portale comodati, tenere una copia dei dati per lavorare senza linea e i ritiri in attesa di invio. Sono strumenti tecnici che non richiedono consenso.</p>
-
-  <h2 id="modifiche">9. Modifiche</h2>
-  <p>Possiamo aggiornare questa informativa quando cambiano i portali o la normativa. La data dell'ultimo aggiornamento è indicata in alto.</p>
+  <p>L'informativa del Portale Buste Paga si legge in fondo a quel portale. Per il sito pubblico vale l'<a href="privacy.html">informativa del sito</a>.</p>
 </div></main>
 
 <footer><div class="wrap">Magrini R. &amp; Ceci G. snc · Via Norvegia 5, 64026 Roseto degli Abruzzi (TE) · P.IVA 00257660670 · REA TE-70091 · PEC magrinigelati@pec.it</div></footer>
