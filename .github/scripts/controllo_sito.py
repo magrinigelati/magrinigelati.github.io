@@ -21,9 +21,9 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[2]
 SITO = "https://www.magrinigelati.it"
-PAGINE_LIVE = ["/", "/catalogo.html", "/privacy.html", "/novita/", "/commerciale/", "/portale/"]
-# percorsi serviti da altri repository (portale agenti e buste paga): si verificano online, non come file
-ALTRI_REPO = ("/commerciale", "/portale")
+PAGINE_LIVE = ["/", "/catalogo.html", "/privacy.html", "/novita/", "/commerciale/", "/portale/", "/fgas/"]
+# percorsi serviti da altri repository (i portali): non si cercano come file del sito
+ALTRI_REPO = ("/commerciale", "/portale", "/fgas", "/comodati", "/produzione")
 
 # soglie
 SECONDI_MAX = 5.0          # oltre: errore (sito troppo lento o bloccato)
